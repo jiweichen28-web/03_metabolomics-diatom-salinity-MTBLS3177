@@ -1,9 +1,10 @@
 # 03_diff_metabolites.R —— 双平台差异代谢物 + 双因素ANOVA + 分时间点对比
-# Rscript scripts/r/03_diff_metabolites.R
-suppressWarnings(suppressMessages({source(
-  "E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/scripts/r/_common.R"); library(ggrepel)}))
+.this <- (function(){a<-commandArgs(FALSE);f<-sub("^--file=","",a[grepl("^--file=",a)])
+  if(length(f))return(dirname(normalizePath(f[1],winslash="/")))
+  for(i in sys.nframe():1){o<-sys.frame(i)$ofile;if(!is.null(o))return(dirname(normalizePath(o,winslash="/")))};"."})()
+suppressWarnings(suppressMessages({source(file.path(.this, "_common.R")); library(ggrepel)}))
 FC_THR <- log2(1.5); FDR_THR <- 0.05
-RT <- "E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177"
+RT <- "."
 
 # 单代谢物 Welch t 检验, 返回 log2FC(a-b) 与 p
 diff_test <- function(X, a, b) {

@@ -1,19 +1,20 @@
 # 02_pca_plsda.R —— 双平台 PCA + 手写 PLS-DA(NIPALS) + VIP
 # 颜色=盐度, 形状=时间点; PLS-DA 留一交叉验证
-# Rscript scripts/r/02_pca_plsda.R
-suppressWarnings(suppressMessages(source(
-  "E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/scripts/r/_common.R")))
+.this <- (function(){a<-commandArgs(FALSE);f<-sub("^--file=","",a[grepl("^--file=",a)])
+  if(length(f))return(dirname(normalizePath(f[1],winslash="/")))
+  for(i in sys.nframe():1){o<-sys.frame(i)$ofile;if(!is.null(o))return(dirname(normalizePath(o,winslash="/")))};"."})()
+suppressWarnings(suppressMessages(source(file.path(.this, "_common.R"))))
 
 cat("=== 02 PCA / PLS-DA (双平台, 含时间点, R 版) ===\n")
-cairo_pdf("E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/results/figures_r/02_PCA_PLSDA.pdf",
+cairo_pdf("results/figures_r/02_PCA_PLSDA.pdf",
           width=5, height=4.2, pointsize=8, bg="transparent", onefile=TRUE)
 
 for (plat in PLATFORMS) {
   cat(sprintf("--- 平台: %s ---\n", plat))
   X <- as.matrix(read.csv(sprintf(
-    "E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/results/tables_r/01_%s_clean_log2.csv", plat),
+    "results/tables_r/01_%s_clean_log2.csv", plat),
     row.names=1, check.names=FALSE))
-  meta <- read.csv("E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/results/tables_r/00_sample_metadata.csv",
+  meta <- read.csv("results/tables_r/00_sample_metadata.csv",
                    stringsAsFactors=FALSE)
   rownames(meta) <- meta$sample; meta <- meta[colnames(X),]
   Xs <- scale(t(X))  # 样本 x 代谢物, 自动标度
@@ -55,7 +56,7 @@ for (plat in PLATFORMS) {
   vip <- data.frame(metabolite=colnames(Xs), VIP=pls_vip(fit))
   vip <- vip[order(-vip$VIP),]
   write.csv(vip, sprintf(
-    "E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/results/tables_r/02_%s_PLSDA_VIP.csv", plat),
+    "results/tables_r/02_%s_PLSDA_VIP.csv", plat),
     row.names=FALSE, fileEncoding="UTF-8")
   cat(sprintf("   PLS-DA LOO 准确率: %.1f%% | VIP>1: %d 个 | Top: %s\n",
               acc, sum(vip$VIP>1), paste(head(vip$metabolite,3), collapse=", ")))

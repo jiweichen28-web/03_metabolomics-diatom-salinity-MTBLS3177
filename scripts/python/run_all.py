@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 run_all.py —— 一键串跑 Python 版全流程 00 -> 04。
-    cd metabolomics-diatom-salinity-MTBLS3177
+    cd 03_metabolomics-diatom-salinity-MTBLS3177
     python scripts/python/run_all.py
 """
 import os, runpy

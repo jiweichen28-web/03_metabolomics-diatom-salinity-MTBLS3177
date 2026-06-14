@@ -1,8 +1,24 @@
 # _common.R —— R 版共享配置与函数 (MTBLS3177 双平台代谢组)
 # 严格遵循固定绘图规范: 8pt 字体, theme_pub_bw, cairo_pdf 多页, COL7 配色
-# 从项目根目录运行: Rscript scripts/r/00_setup_and_load.R
+# 路径全部相对项目根; 本文件自动定位项目根并 setwd, 故从任意目录运行均可:
+#   Rscript scripts/r/00_setup_and_load.R   或   Rscript /abs/path/scripts/r/run_all.R
 
 suppressMessages({library(ggplot2); library(dplyr); library(tidyr); library(pheatmap)})
+
+# 自动定位项目根: 取本脚本(_common.R)路径 -> 上溯两级(scripts/r -> 根), 再 setwd
+.find_proj_root <- function() {
+  a <- commandArgs(FALSE)
+  f <- sub("^--file=", "", a[grepl("^--file=", a)])           # Rscript 直接运行
+  if (length(f) == 0) {                                        # source() 运行
+    for (i in sys.nframe():1) { of <- sys.frame(i)$ofile; if (!is.null(of)) { f <- of; break } }
+  }
+  if (length(f) == 0 || is.na(f[1]) || f[1] == "") return(NULL)
+  d <- dirname(normalizePath(f[1], winslash="/", mustWork=FALSE))
+  # f 可能是 _common.R(在 scripts/r) 或某个 0X 脚本(同在 scripts/r); 上溯两级即根
+  normalizePath(file.path(d, "..", ".."), winslash="/", mustWork=FALSE)
+}
+.root <- .find_proj_root()
+if (!is.null(.root) && dir.exists(file.path(.root, "data"))) setwd(.root)
 
 # 顶部常量(字体/线宽换算系数, 两者不可互换)
 FONT_SIZE <- 8
@@ -45,7 +61,7 @@ theme_pub_bw <- function() {
 
 # 读样本表, 返回 sample/organism/salinity/timepoint/replicate
 load_sample_meta <- function() {
-  s <- read.delim("E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/data/s_MTBLS3177.txt",
+  s <- read.delim("data/s_MTBLS3177.txt",
                   check.names=FALSE, stringsAsFactors=FALSE)
   data.frame(sample=s[["Sample Name"]], organism=s[["Characteristics[Organism]"]],
              salinity=s[["Factor Value[Salinity]"]], timepoint=s[["Factor Value[Timepoint]"]],
@@ -64,7 +80,7 @@ load_sample_meta <- function() {
 
 # 加载单平台三角褐指藻矩阵, 同名代谢物按均值合并去重
 load_platform <- function(plat) {
-  maf <- read.delim(paste0("E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/data/",
+  maf <- read.delim(paste0("data/",
                     .maf_file[[plat]]), check.names=FALSE, stringsAsFactors=FALSE)
   sm <- load_sample_meta(); org <- setNames(sm$organism, sm$sample)
   cols <- setdiff(colnames(maf), c(.anno_cols, .stat_cols))

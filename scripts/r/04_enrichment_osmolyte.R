@@ -1,8 +1,9 @@
 # 04_enrichment_osmolyte.R —— 类别富集 + 渗透保护物质专题 (GC+LC 合并)
-# Rscript scripts/r/04_enrichment_osmolyte.R
-suppressWarnings(suppressMessages(source(
-  "E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/scripts/r/_common.R")))
-RT <- "E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177"
+.this <- (function(){a<-commandArgs(FALSE);f<-sub("^--file=","",a[grepl("^--file=",a)])
+  if(length(f))return(dirname(normalizePath(f[1],winslash="/")))
+  for(i in sys.nframe():1){o<-sys.frame(i)$ofile;if(!is.null(o))return(dirname(normalizePath(o,winslash="/")))};"."})()
+suppressWarnings(suppressMessages(source(file.path(.this, "_common.R"))))
+RT <- "."
 
 # 代谢物->类别 (覆盖 GC+LC)
 CLASS_MAP <- c(

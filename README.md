@@ -19,7 +19,7 @@ GC-MS + LC-MS 代谢组，比较三角褐指藻（*Phaeodactylum tricornutum*）
 ## 目录结构
 
 ```
-metabolomics-diatom-salinity-MTBLS3177/
+03_metabolomics-diatom-salinity-MTBLS3177/
 ├── data/                 # MetaboLights 原始 MAF + 元数据
 ├── scripts/
 │   ├── python/           # _common.py + 00–04 + run_all.py
@@ -40,14 +40,14 @@ metabolomics-diatom-salinity-MTBLS3177/
 04  代谢物类别富集（GC+LC 合并）+ 渗透保护物质专题
 ```
 
-从项目根目录运行：
+运行（推荐从项目根目录）：
 
 ```bash
 python scripts/python/run_all.py   # Python 版
 Rscript scripts/r/run_all.R        # R 版
 ```
 
-R 版未用 ropls/mixOmics，PLS-DA 为 NIPALS 手写实现。
+脚本均用相对路径，R 脚本会自动定位项目根，从任意目录运行均可。R 版未用 ropls/mixOmics，PLS-DA 为 NIPALS 手写实现。
 
 ## 主要结果
 

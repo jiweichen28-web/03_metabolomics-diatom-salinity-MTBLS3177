@@ -4,7 +4,7 @@ _common.py —— 项目共享配置与工具函数 (Python 版)
 三角褐指藻盐胁迫代谢组分析 (MetaboLights MTBLS3177, GC-MS + LC-MS)
 
 脚本位于 scripts/python/，从项目根目录运行：
-    cd metabolomics-diatom-salinity-MTBLS3177
+    cd 03_metabolomics-diatom-salinity-MTBLS3177
     python scripts/python/00_setup_and_load.py
 或一键：
     python scripts/python/run_all.py

@@ -1,11 +1,12 @@
 # 01_clean_normalize.R —— 双平台清洗/归一化/log2 + QC 图(多页 cairo_pdf)
 # 流程: 删全空 -> 半最小值填补 -> 总量归一化 -> log2
-# Rscript scripts/r/01_clean_normalize.R
-suppressWarnings(suppressMessages(source(
-  "E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/scripts/r/_common.R")))
+.this <- (function(){a<-commandArgs(FALSE);f<-sub("^--file=","",a[grepl("^--file=",a)])
+  if(length(f))return(dirname(normalizePath(f[1],winslash="/")))
+  for(i in sys.nframe():1){o<-sys.frame(i)$ofile;if(!is.null(o))return(dirname(normalizePath(o,winslash="/")))};"."})()
+suppressWarnings(suppressMessages(source(file.path(.this, "_common.R"))))
 
 cat("=== 01 数据清洗与标准化 (双平台, R 版) ===\n")
-cairo_pdf("E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/results/figures_r/01_QC.pdf",
+cairo_pdf("results/figures_r/01_QC.pdf",
           width=7, height=4, pointsize=8, bg="transparent", onefile=TRUE)
 
 for (plat in PLATFORMS) {
@@ -46,7 +47,7 @@ for (plat in PLATFORMS) {
   print(p2)
 
   write.csv(Xlog, sprintf(
-    "E:/Research/Bioinformatics/metabolomics-diatom-salinity-MTBLS3177/results/tables_r/01_%s_clean_log2.csv", plat),
+    "results/tables_r/01_%s_clean_log2.csv", plat),
     fileEncoding="UTF-8")
   cat(sprintf("   [表] 01_%s_clean_log2.csv (%d 代谢物)\n", plat, nrow(Xlog)))
 }
