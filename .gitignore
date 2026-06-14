@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 本项目：data/ 体积小（仅文本元数据 + MAF 矩阵），默认纳入版本库以便完整复现。
+# 若后续加入大体积原始谱图（.raw/.mzML/.cdf 等），在此排除：
+data/**/*.raw
+data/**/*.mzML
+data/**/*.cdf
+data/**/*.d/
+
+# 若希望结果图表不入库，取消下面注释（默认纳入，便于直接查看）：
+# results/figures/
+# results/tables/
