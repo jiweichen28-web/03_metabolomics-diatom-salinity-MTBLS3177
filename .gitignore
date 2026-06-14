@@ -6,6 +6,11 @@ __pycache__/
 .venv/
 venv/
 
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
 # OS / 编辑器
 .DS_Store
 Thumbs.db
