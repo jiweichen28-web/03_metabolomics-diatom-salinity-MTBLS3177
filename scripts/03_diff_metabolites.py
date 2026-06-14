@@ -108,6 +108,12 @@ def main():
                          color=PALETTE[meta.loc[c,"salinity"]], clip_on=False))
         ax.set_title("显著差异代谢物热图 (z-score)")
         fig.colorbar(im, ax=ax, shrink=0.5, label="z-score")
+        # 分组图例
+        from matplotlib.patches import Patch as _Patch
+        ax.legend(handles=[_Patch(color=PALETTE[CONTROL], label=GROUP_LABEL[CONTROL]),
+                           _Patch(color=PALETTE[STRESS], label=GROUP_LABEL[STRESS])],
+                  fontsize=7, frameon=False, ncol=2,
+                  loc="lower center", bbox_to_anchor=(0.5, 1.04))
         savefig(fig, "03_heatmap")
 
     # ---------- Top 箱线图 ----------
